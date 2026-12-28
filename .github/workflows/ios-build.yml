@@ -1,0 +1,39 @@
+name: Build iOS App (Capacitor macOS)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Capacitor & add iOS platform
+        run: |
+          npm install
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Build unsigned iOS Simulator app archive
+        working-directory: ios/App
+        run: |
+          xcodebuild -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphonesimulator \
+            CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath build \
+            build
+
+      - name: Upload built iOS bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: TougeDrift3D-iOS-build
+          path: ios/App/build/Build/Products/Release-iphonesimulator/App.app

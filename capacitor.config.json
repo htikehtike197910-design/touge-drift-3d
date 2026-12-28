@@ -1,0 +1,13 @@
+{
+  "appId": "com.tougedrift.app3d",
+  "appName": "Touge Drift 3D",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#080b12",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "preferredContentMode": "mobile"
+  }
+}
